@@ -1,0 +1,5 @@
+.DS_Store
+**/.DS_Store
+
+# Keep raw uncropped phone screenshots local only (privacy & repo size)
+references/images/

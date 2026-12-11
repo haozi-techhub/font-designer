@@ -39,8 +39,8 @@ Pick the entry path that matches what the user provided:
 
 2. **Load Style DNA & Clean Hero Reference (On-Demand)**
    - Read **only** the selected `references/style-dna/<style>.md` file(s) (1 primary style, or 70% primary skeleton + 30% secondary texture).
-   - Select matching clean hero image(s) from `references/heroes/`.
-   - **Rule:** NEVER pass raw phone screenshots from `references/images/` to the image generator—always use the UI-free crops in `references/heroes/`.
+   - Select matching clean hero image(s) from `references/heroes/` as the primary visual style reference.
+   - If the user wants a niche variation within a style family, you may also pull from the cleaned extended archive in `references/images/` (all phone UI has been stripped).
 
 3. **Compose Prompt & Generate**
    - Build a concrete visual brief combining the Style DNA recipe with the harmonized palette & layout:
@@ -68,5 +68,5 @@ Pick the entry path that matches what the user provided:
 - **Making users pick style codes** → Always translate plain language or infer from their poster/HTML; present vivid intuitive choices if clarification is needed.
 - **Ignoring the target poster/HTML palette** → Always read the user's poster image or HTML/CSS first and align ink colors, luminance contrast, and texture.
 - **Using gradient/noisy backgrounds for overlay assets** → Breaks `screen`/`multiply` blending. Overlay mode MUST be pure solid `#000000` or `#FFFFFF`.
-- **Passing raw screenshots (`references/images/`) or copying watermarks** → Always use `references/heroes/` and explicitly ban reference watermarks.
+- **Copying watermarks or text from references** → Always instruct the generator to borrow only brushwork and mood, never reference text or watermarks.
 - **Skipping character-by-character `read_file` inspection** → Never deliver AI Chinese typography without visually verifying every single character first.
